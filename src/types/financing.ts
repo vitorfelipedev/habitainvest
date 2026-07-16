@@ -11,3 +11,9 @@ export interface InstallmentFinancing {
   remainingBalance: number;
   installmentAmount: number;
 }
+
+export interface AdjustInflationParams {
+  totalMoney: number;
+  annualInflationRate: number;
+  months: number;
+}
