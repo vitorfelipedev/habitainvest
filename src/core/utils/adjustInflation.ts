@@ -11,5 +11,5 @@ export function adjustInflation({
   }
   const monthlyInflation = calculateMonthlyRate(annualInflationRate);
   const inflationFactor = Math.pow(1 + monthlyInflation, months);
-  return totalMoney * inflationFactor;
+  return totalMoney / inflationFactor;
 }
