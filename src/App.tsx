@@ -3,8 +3,16 @@ import TabNav from './components/ui/TabNav';
 import FinancingPage from './components/financing/FinancingPage';
 import InvestmentPage from './components/investment/InvestmentPage';
 import ComparisonPage from './components/comparison/ComparisonPage';
+import { calculateSac } from './core/financing/calculateSac';
 
 function App() {
+  console.log(
+    calculateSac({
+      financingAmount: 50000,
+      anualInterestRate: 0.1,
+      months: 120,
+    }),
+  );
   return (
     <>
       <div className="bg-surface-900 h-svh">
