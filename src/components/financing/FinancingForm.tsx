@@ -1,5 +1,7 @@
 import { useFinancing } from '../../contexts/FinancingContext';
+import type { AmortizationSystem } from '../../types/financing';
 import Input from '../ui/Input';
+import ToggleGroup from '../ui/ToggleGroup';
 
 const FinancingForm = () => {
   const {
@@ -59,36 +61,16 @@ const FinancingForm = () => {
           onChange={(e) => setYears(Number(e.target.value))}
           min="1"
         />
-
-        <div className="md:col-span-2 mt-2">
-          <label className="text-text-dim block mb-2 font-semibold text-medium pl-1">
-            Sistema de Amortização
-          </label>
-          <div className="flex bg-surface-900 p-1 rounded-xl border border-border-subtle">
-            <button
-              type="button"
-              onClick={() => setSystem('SAC')}
-              className={`flex-1 py-2 text-medium font-medium rounded-lg  transition-colors ${
-                system === 'SAC'
-                  ? 'bg-brand-500 text-white shadow-sm '
-                  : 'text-text-dim hover:text-text-main'
-              }`}
-            >
-              SAC (Decrescente)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSystem('Price')}
-              className={`flex-1 py-2 text-medium font-medium rounded-lg transition-colors ${
-                system === 'Price'
-                  ? 'bg-brand-500 text-white shadow-sm'
-                  : 'text-text-dim hover:text-text-main'
-              }`}
-            >
-              Price (Fixa)
-            </button>
-          </div>
-        </div>
+        <ToggleGroup<AmortizationSystem>
+          className="md:col-span-2 mt-2"
+          label="Sistema de Amortização"
+          value={system}
+          onChange={setSystem}
+          options={[
+            { label: 'SAC (Decrescente)', value: 'SAC' },
+            { label: 'Price (Fixa)', value: 'Price`' },
+          ]}
+        />
       </div>
     </form>
   );
