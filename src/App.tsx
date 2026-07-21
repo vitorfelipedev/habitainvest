@@ -3,11 +3,12 @@ import TabNav from './components/ui/TabNav';
 import FinancingPage from './components/financing/FinancingPage';
 import InvestmentPage from './components/investment/InvestmentPage';
 import ComparisonPage from './components/comparison/ComparisonPage';
+import { FinancingProvider } from './contexts/FinancingContext';
 
 function App() {
   return (
-    <>
-      <div className="bg-surface-900 h-svh">
+    <FinancingProvider>
+      <div className="min-h-screen bg-surface-900 ">
         <div className="container ">
           <h1 className="text-3xl font-bold text-emerald-500 p-8">
             HabitaInvest funcionando
@@ -23,7 +24,7 @@ function App() {
           </main>
         </div>
       </div>
-    </>
+    </FinancingProvider>
   );
 }
 

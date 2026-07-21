@@ -1,7 +1,8 @@
 import React from 'react';
+import FinancingForm from './FinancingForm';
 
 const FinancingPage = () => {
-  return <h1 className="bg-white text-2xl">Financing PAGE</h1>;
+  return <FinancingForm />;
 };
 
 export default FinancingPage;

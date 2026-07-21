@@ -1,0 +1,32 @@
+import { forwardRef, useId, type InputHTMLAttributes } from 'react';
+
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  label: string;
+}
+
+const Input = forwardRef<HTMLInputElement, InputProps>(
+  ({ label, id, className = '', ...props }, ref) => {
+    const generatedId = useId();
+    const inputId = id || generatedId;
+
+    return (
+      <div className={className}>
+        <label
+          htmlFor={inputId}
+          className="text-medium mb-2 text-text-dim block pl-1 font-semibold"
+        >
+          {label}
+        </label>
+        <input
+          ref={ref}
+          id={inputId}
+          className="w-full p-3 bg-surface-900 border border-border-subtle rounded-xl text-text-main focus:outline-none focus:border-brand-400 transition-colors"
+          {...props}
+        />
+      </div>
+    );
+  },
+);
+
+Input.displayName = 'Input';
+export default Input;
