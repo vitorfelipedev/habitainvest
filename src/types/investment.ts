@@ -11,3 +11,9 @@ export interface MonthlyInvestmentRecord {
   totalInvested: number;
   totalBalance: number;
 }
+
+export interface AdjustInflationParams {
+  totalMoney: number;
+  annualInflationRate: number;
+  months: number;
+}

@@ -12,8 +12,8 @@ export interface InstallmentFinancing {
   installmentAmount: number;
 }
 
-export interface AdjustInflationParams {
-  totalMoney: number;
-  annualInflationRate: number;
+export interface RealEstateAppreciationParams {
+  propertyValue: number;
+  annualValorizationRate: number;
   months: number;
 }
