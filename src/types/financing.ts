@@ -1,3 +1,5 @@
+export type AmortizationSystem = 'SAC' | 'Price';
+
 export interface FinancingSimulationParams {
   financingAmount: number;
   annualInterestRate: number;
