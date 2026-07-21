@@ -12,6 +12,10 @@ import type {
 } from '../types/financing';
 import { calculateSac } from '../core/financing/calculateSac';
 import { calculatePrice } from '../core/financing/calculatePrice';
+import {
+  calculateSummary,
+  type FinancingSummaryData,
+} from '../core/financing/calculateSummary';
 
 interface FinancingContextValue {
   propertyValue: number;
@@ -26,6 +30,7 @@ interface FinancingContextValue {
   setSystem: (value: AmortizationSystem) => void;
   financingAmount: number;
   rows: InstallmentFinancing[];
+  summary: FinancingSummaryData | null;
 }
 
 const FinancingContext = createContext<FinancingContextValue | null>(null);
@@ -56,6 +61,10 @@ export function FinancingProvider({ children }: { children: ReactNode }) {
     return system === 'SAC' ? calculateSac(params) : calculatePrice(params);
   }, [financingAmount, years, annualInterestRate, system]);
 
+  const summary = useMemo(() => {
+    return calculateSummary(rows, propertyValue, financingAmount);
+  }, [rows, propertyValue, financingAmount]);
+
   const value: FinancingContextValue = {
     propertyValue,
     setPropertyValue,
@@ -69,6 +78,7 @@ export function FinancingProvider({ children }: { children: ReactNode }) {
     setSystem,
     financingAmount,
     rows,
+    summary,
   };
 
   return (

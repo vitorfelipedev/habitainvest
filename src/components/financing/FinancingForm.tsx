@@ -16,7 +16,6 @@ const FinancingForm = () => {
     system,
     setSystem,
   } = useFinancing();
-
   return (
     <form className="p-6 md:p-8 bg-surface-800 border border-border-subtle rounded-3xl text-text-main shadow-lg">
       <h2 className="text-xl font-semibold mb-6 text-brand-50">
@@ -68,7 +67,7 @@ const FinancingForm = () => {
           onChange={setSystem}
           options={[
             { label: 'SAC (Decrescente)', value: 'SAC' },
-            { label: 'Price (Fixa)', value: 'Price`' },
+            { label: 'Price (Fixa)', value: 'Price' },
           ]}
         />
       </div>
