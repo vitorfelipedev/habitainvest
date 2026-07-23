@@ -1,7 +1,12 @@
 import React from 'react';
+import InvestmentForm from './InvestmentForm';
 
 const InvestmentPage = () => {
-  return <h1 className="bg-white text-2xl">Investment PAGE</h1>;
+  return (
+    <>
+      <InvestmentForm />
+    </>
+  );
 };
 
 export default InvestmentPage;

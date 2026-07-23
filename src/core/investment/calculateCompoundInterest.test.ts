@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateCompoundInterest } from './calculateCompoundInterest';
+import { calculateCompoundInterest } from '../investment/calculateCompoundInterest';
 
 describe('calculateCompoundInterest', () => {
   it('returns the correct earned interest for the first month', () => {

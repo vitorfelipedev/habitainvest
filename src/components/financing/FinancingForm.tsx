@@ -44,7 +44,7 @@ const FinancingForm = () => {
           type="number"
           value={propertyValue || ''}
           onChange={(e) => setPropertyValue(Number(e.target.value))}
-          error={errors.propertyValue} // Injeta o erro se existir
+          error={errors.propertyValue}
           min="0"
         />
 
@@ -53,7 +53,7 @@ const FinancingForm = () => {
           type="number"
           value={downPaymentPercentage || ''}
           onChange={(e) => setDownPaymentPercentage(Number(e.target.value))}
-          error={errors.downPaymentPercentage} // Injeta o erro se existir
+          error={errors.downPaymentPercentage}
           min="0"
           max="99"
         />
@@ -63,7 +63,6 @@ const FinancingForm = () => {
           type="number"
           step="0.1"
           min="0.1"
-          // O contexto guarda 0.1 (matemático), o input exibe 10 (visual)
           value={
             annualInterestRate
               ? Number((annualInterestRate * 100).toFixed(2))

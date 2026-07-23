@@ -9,7 +9,7 @@ import type {
   CompoundInterestParams,
   MonthlyInvestmentRecord,
 } from '../types/investment';
-import { calculateCompoundInterest } from '../core/financing/calculateCompoundInterest';
+import { calculateCompoundInterest } from '../core/investment/calculateCompoundInterest';
 
 interface InvestmentContextValue {
   investmentValue: number;

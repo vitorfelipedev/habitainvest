@@ -1,4 +1,3 @@
-import React from 'react';
 import FinancingForm from './FinancingForm';
 import FinancingSummary from './FinancingSummary';
 import FinancingTable from './FinancingTable';
