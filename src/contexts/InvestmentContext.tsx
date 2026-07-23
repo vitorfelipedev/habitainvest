@@ -10,6 +10,10 @@ import type {
   MonthlyInvestmentRecord,
 } from '../types/investment';
 import { calculateCompoundInterest } from '../core/investment/calculateCompoundInterest';
+import {
+  calculateSummary,
+  type InvestmentSummaryData,
+} from '../core/investment/calculateSummary';
 
 interface InvestmentContextValue {
   investmentValue: number;
@@ -21,6 +25,7 @@ interface InvestmentContextValue {
   years: number;
   setYears: (value: number) => void;
   rows: MonthlyInvestmentRecord[];
+  summary: InvestmentSummaryData | null;
 }
 
 const InvestmentContext = createContext<InvestmentContextValue | null>(null);
@@ -45,6 +50,10 @@ export function InvestmentProvider({ children }: { children: ReactNode }) {
     return calculateCompoundInterest(params);
   }, [investmentValue, years, monthlyContribution, annualInterestRate]);
 
+  const summary = useMemo(() => {
+    return calculateSummary(rows);
+  }, [rows]);
+
   const value: InvestmentContextValue = {
     investmentValue,
     setInvestmentValue,
@@ -55,7 +64,9 @@ export function InvestmentProvider({ children }: { children: ReactNode }) {
     years,
     setYears,
     rows,
+    summary,
   };
+
   return (
     <InvestmentContext.Provider value={value}>
       {children}
