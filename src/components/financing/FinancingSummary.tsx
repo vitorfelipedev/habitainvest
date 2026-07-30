@@ -41,7 +41,7 @@ const FinancingSummary = () => {
 
         <div className="bg-surface-900 p-4 rounded-2xl border border-border-subtle">
           <p className="text-sm text-text-dim mb-1">Total de Juros Pagos</p>
-          <p className="text-xl font-bold text-amber-500">
+          <p className="text-xl font-bold text-warning-500">
             {formatCurrency(summary.totalInterest)}
           </p>
         </div>

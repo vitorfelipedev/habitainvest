@@ -11,6 +11,16 @@ import {
   Legend,
 } from 'recharts';
 
+const CHART_COLORS = {
+  buy: 'var(--color-chart-buy)',
+  rent: 'var(--color-chart-rent)',
+  grid: 'var(--color-chart-grid)',
+  axis: 'var(--color-chart-axis)',
+  tooltipBg: 'var(--color-chart-tooltip-bg)',
+  tooltipBorder: 'var(--color-chart-tooltip-border)',
+  tooltipText: 'var(--color-chart-tooltip-text)',
+} as const;
+
 const ComparisonChart = () => {
   const { yearlyComparison } = useComparison();
 
@@ -19,7 +29,7 @@ const ComparisonChart = () => {
   }
 
   return (
-    <div className="mt-8 bg-surface-800 border border-border-subtle rounded-3xl p-6 md:p-8 shadow-lg animate-in fade-in">
+    <div className="mt-8 bg-surface-800 border border-border-subtle rounded-3xl p-6 md:p-8 shadow-lg">
       <h2 className="text-xl font-semibold mb-6 text-brand-50">
         Cruzamento de Patrimônio ao longo do tempo
       </h2>
@@ -32,19 +42,19 @@ const ComparisonChart = () => {
           >
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="#3f3f46"
+              stroke={CHART_COLORS.grid}
               opacity={0.4}
             />
 
             <XAxis
               dataKey="year"
-              stroke="#a1a1aa" 
+              stroke={CHART_COLORS.axis}
               tickFormatter={(value) => `Ano ${value}`}
               tick={{ fontSize: 12 }}
             />
 
             <YAxis
-              stroke="#a1a1aa"
+              stroke={CHART_COLORS.axis}
               tickFormatter={(value) =>
                 new Intl.NumberFormat('pt-BR', {
                   notation: 'compact',
@@ -57,10 +67,10 @@ const ComparisonChart = () => {
 
             <Tooltip
               contentStyle={{
-                backgroundColor: '#18181b',
-                borderColor: '#27272a',
+                backgroundColor: CHART_COLORS.tooltipBg,
+                borderColor: CHART_COLORS.tooltipBorder,
                 borderRadius: '0.75rem',
-                color: '#f4f4f5',
+                color: CHART_COLORS.tooltipText,
               }}
               formatter={(value: number) => [formatCurrency(value), '']}
               labelFormatter={(label) => `Ano ${label}`}
@@ -72,7 +82,7 @@ const ComparisonChart = () => {
               type="monotone"
               dataKey="netWorthA"
               name="Patrimônio (Comprar)"
-              stroke="#818cf8" 
+              stroke={CHART_COLORS.buy}
               strokeWidth={3}
               dot={false}
               activeDot={{ r: 6 }}
@@ -82,7 +92,7 @@ const ComparisonChart = () => {
               type="monotone"
               dataKey="netWorthB"
               name="Patrimônio (Alugar)"
-              stroke="#34d399"
+              stroke={CHART_COLORS.rent}
               strokeWidth={3}
               dot={false}
               activeDot={{ r: 6 }}

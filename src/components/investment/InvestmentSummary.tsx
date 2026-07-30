@@ -19,7 +19,7 @@ const InvestmentSummary = () => {
   }
 
   return (
-    <div className="bg-surface-800 border border-border-subtle rounded-3xl p-6 md:p-8 shadow-lg mt-8 animate-in fade-in slide-in-from-bottom-2">
+    <div className="bg-surface-800 border border-border-subtle rounded-3xl p-6 md:p-8 shadow-lg mt-8">
       <h2 className="text-xl font-semibold mb-6 text-brand-50">
         Resumo da Simulação
       </h2>
@@ -37,7 +37,7 @@ const InvestmentSummary = () => {
 
         <div className="bg-surface-900 p-4 rounded-2xl border border-border-subtle">
           <p className="text-sm text-text-dim mb-1">Total de Juros Ganhos</p>
-          <p className="text-xl font-bold text-emerald-500">
+          <p className="text-xl font-bold text-brand-500">
             {formatCurrency(summary.totalInterest)}
           </p>
         </div>

@@ -14,7 +14,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
       <div className={className}>
         <label
           htmlFor={inputId}
-          className="text-medium mb-2 text-text-dim block pl-1 font-semibold"
+          className="text-sm mb-2 text-text-dim block pl-1 font-semibold"
         >
           {label}
         </label>

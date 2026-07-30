@@ -9,7 +9,7 @@ const ComparisonTable = () => {
   }
 
   return (
-    <div className="mt-8 bg-surface-800 border border-border-subtle rounded-3xl p-6 shadow-lg animate-in fade-in">
+    <div className="mt-8 bg-surface-800 border border-border-subtle rounded-3xl p-6 shadow-lg">
       <h2 className="text-xl font-semibold mb-6 text-brand-50">
         Evolução do Patrimônio Ano a Ano
       </h2>

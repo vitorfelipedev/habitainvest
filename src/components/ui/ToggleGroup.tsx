@@ -27,7 +27,7 @@ export default function ToggleGroup<T extends string | number>({
       {label && (
         <label
           id={groupId}
-          className="text-text-dim block mb-2 font-semibold text-medium pl-1"
+          className="text-text-dim block mb-2 font-semibold text-sm pl-1"
         >
           {label}
         </label>
@@ -47,7 +47,7 @@ export default function ToggleGroup<T extends string | number>({
               type="button"
               onClick={() => onChange(option.value)}
               aria-pressed={isActive}
-              className={`flex-1 py-2 text-medium font-medium rounded-lg transition-colors ${
+              className={`flex-1 py-2 text-sm font-medium rounded-lg transition-colors ${
                 isActive
                   ? 'bg-brand-500 text-white shadow-sm'
                   : 'text-text-dim hover:text-text-main'

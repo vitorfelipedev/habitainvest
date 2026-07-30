@@ -54,14 +54,17 @@
   --color-text-dim: #8b95a5;
 
   --blur-glass: 12px;
+
+  /* Chart */
+  --color-chart-buy: #818cf8;
+  --color-chart-rent: #34d399;
+  --color-chart-grid: #3f3f46;
+  --color-chart-axis: #a1a1aa;
+  --color-chart-tooltip-bg: #18181b;
+  --color-chart-tooltip-border: #27272a;
+  --color-chart-tooltip-text: #f4f4f5;
 }
 
-@utility bg-glass {
-  background: rgba(20, 26, 35, 0.65);
-  backdrop-filter: blur(var(--blur-glass));
-  border: 1px solid var(--color-border-subtle);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-}
 
 @utility container {
   width: 100%;

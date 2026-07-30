@@ -14,8 +14,8 @@ function App() {
         <ComparisonProvider>
           <div className="min-h-screen bg-surface-900 ">
             <div className="container ">
-              <h1 className="text-3xl font-bold text-emerald-500 p-8">
-                HabitaInvest funcionando
+              <h1 className="text-3xl font-bold text-brand-500 p-8">
+                HabitaInvest
               </h1>
               <TabNav />
               <main>

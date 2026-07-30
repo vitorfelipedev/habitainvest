@@ -6,7 +6,7 @@ const InvestmentTable = () => {
   if (!rows || rows.length === 0) return null;
 
   return (
-    <div className="bg-surface-800 border border-border-subtle rounded-3xl p-6 md:p-8 shadow-lg mt-8 animate-in fade-in slide-in-from-bottom-4">
+    <div className="bg-surface-800 border border-border-subtle rounded-3xl p-6 md:p-8 shadow-lg mt-8">
       <h2 className="text-xl font-semibold mb-6 text-brand-50">
         Evolução Mensal
       </h2>
@@ -41,7 +41,7 @@ const InvestmentTable = () => {
                 <td className="py-3 px-6 text-sm text-text-main">
                   {formatCurrency(row.totalInvested)}
                 </td>
-                <td className="py-3 px-6 text-sm text-emerald-400">
+                <td className="py-3 px-6 text-sm text-brand-400">
                   +{formatCurrency(row.earnedInterest)}
                 </td>
                 <td className="py-3 px-6 text-sm font-semibold text-brand-300">

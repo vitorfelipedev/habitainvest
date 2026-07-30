@@ -29,7 +29,7 @@ const ComparisonVerdict = () => {
 
   return (
     <div
-      className={`border rounded-3xl p-6 md:p-8 shadow-lg mt-8 text-center transition-colors duration-500 animate-in fade-in slide-in-from-bottom-2 ${bgColor} ${borderColor}`}
+      className={`border rounded-3xl p-6 md:p-8 shadow-lg mt-8 text-center transition-colors duration-500 ${bgColor} ${borderColor}`}
     >
       <h2 className="text-sm font-semibold uppercase tracking-wider text-text-dim mb-4">
         O Veredito Financeiro
