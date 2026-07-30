@@ -4,7 +4,6 @@ import { formatCurrency } from '../../utils/formatters';
 const ComparisonVerdict = () => {
   const { winner, difference } = useComparison();
 
-  // Se não houver vencedor calculado (ex: campos zerados ou carregando), exibe fallback
   if (!winner) {
     return (
       <div className="bg-surface-800 border border-border-subtle rounded-3xl p-6 md:p-8 shadow-lg mt-8 flex flex-col items-center justify-center text-center min-h-[200px]">
@@ -16,7 +15,6 @@ const ComparisonVerdict = () => {
     );
   }
 
-  // Variáveis dinâmicas de estilo e texto baseadas no ganhador
   const isBuyWinner = winner === 'BUY';
 
   const title = isBuyWinner
