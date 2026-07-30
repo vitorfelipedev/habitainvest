@@ -1,7 +1,12 @@
 import React from 'react';
+import ComparisonForm from './ComparisonForm';
 
 const ComparisonPage = () => {
-  return <h1 className="bg-white text-2xl">Comparison PAGE</h1>;
+  return (
+    <>
+      <ComparisonForm />
+    </>
+  );
 };
 
 export default ComparisonPage;
