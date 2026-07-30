@@ -20,19 +20,19 @@ const FinancingTable = () => {
         <table className="w-full text-left border-collapse min-w-[600px]">
           <thead className="bg-surface-900 sticky top-0 z-10 shadow-sm">
             <tr>
-              <th className="p-4 text-sm font-medium text-text-dim border-b border-border-subtle">
+              <th className="py-4 px-6 text-sm font-medium text-text-dim border-b border-border-subtle">
                 Mês
               </th>
-              <th className="p-4 text-sm font-medium text-text-dim border-b border-border-subtle">
+              <th className="py-4 px-6 text-sm font-medium text-text-dim border-b border-border-subtle">
                 Prestação
               </th>
-              <th className="p-4 text-sm font-medium text-text-dim border-b border-border-subtle">
+              <th className="py-4 px-6 text-sm font-medium text-text-dim border-b border-border-subtle">
                 Amortização
               </th>
-              <th className="p-4 text-sm font-medium text-text-dim border-b border-border-subtle">
+              <th className="py-4 px-6 text-sm font-medium text-text-dim border-b border-border-subtle">
                 Juros
               </th>
-              <th className="p-4 text-sm font-medium text-text-dim border-b border-border-subtle">
+              <th className="py-4 px-6 text-sm font-medium text-text-dim border-b border-border-subtle">
                 Saldo Devedor
               </th>
             </tr>
@@ -44,19 +44,19 @@ const FinancingTable = () => {
                 key={row.installmentNumber}
                 className="hover:bg-surface-900/50 transition-colors"
               >
-                <td className="p-4 text-sm text-text-main">
+                <td className="py-3 px-6 text-sm text-text-main">
                   {row.installmentNumber}
                 </td>
-                <td className="p-4 text-sm font-medium text-text-main">
+                <td className="py-3 px-6 text-sm font-medium text-text-main">
                   {formatCurrency(row.installmentAmount)}
                 </td>
-                <td className="p-4 text-sm text-text-dim">
+                <td className="py-3 px-6 text-sm text-text-dim">
                   {formatCurrency(row.amortization)}
                 </td>
-                <td className="p-4 text-sm text-text-dim">
+                <td className="py-3 px-6 text-sm text-text-dim">
                   {formatCurrency(row.interest)}
                 </td>
-                <td className="p-4 text-sm text-text-main">
+                <td className="py-3 px-6 text-sm text-text-main">
                   {formatCurrency(row.remainingBalance)}
                 </td>
               </tr>
