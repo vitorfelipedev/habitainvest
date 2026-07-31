@@ -1,4 +1,3 @@
-import React from 'react';
 import { TABS } from '../../types/tabs';
 import { NavLink } from 'react-router-dom';
 

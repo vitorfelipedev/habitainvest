@@ -2,6 +2,7 @@ import type {
   FinancingSimulationParams,
   InstallmentFinancing,
 } from '../../types/financing';
+import { calculateMonthlyRate } from '../utils/monthlyInterestRate';
 
 export function calculatePrice({
   financingAmount,
@@ -14,7 +15,7 @@ export function calculatePrice({
   if (financingAmount < 1) {
     throw new Error('O valor financiado deve ser maior ou igual a 1.');
   }
-  const monthInterestRate = Math.pow(1 + annualInterestRate, 1 / 12) - 1;
+  const monthInterestRate = calculateMonthlyRate(annualInterestRate);
   const installment =
     (financingAmount * monthInterestRate) /
     (1 - Math.pow(1 + monthInterestRate, -months));

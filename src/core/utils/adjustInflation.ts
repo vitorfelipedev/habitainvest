@@ -1,5 +1,5 @@
 import type { AdjustInflationParams } from '../../types/investment';
-import { calculateMonthlyRate } from './monthInterestRare';
+import { calculateMonthlyRate } from './monthlyInterestRate';
 
 export function adjustInflation({
   totalMoney,

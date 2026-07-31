@@ -1,5 +1,5 @@
 import type { RealEstateAppreciationParams } from '../../types/financing';
-import { calculateMonthlyRate } from './monthInterestRare';
+import { calculateMonthlyRate } from './monthlyInterestRate';
 
 export function calculateRealEstateAppreciation({
   propertyValue,

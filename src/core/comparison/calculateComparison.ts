@@ -1,6 +1,6 @@
 import type { YearlyComparisonRecord } from '../../types/comparison';
 import type { InstallmentFinancing } from '../../types/financing';
-import { calculateMonthlyRate } from '../utils/monthInterestRare';
+import { calculateMonthlyRate } from '../utils/monthlyInterestRate';
 import { calculateRealEstateAppreciation } from '../utils/realEstateAppreciation';
 
 export function calculateComparison(

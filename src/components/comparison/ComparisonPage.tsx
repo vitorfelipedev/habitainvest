@@ -1,4 +1,3 @@
-import React from 'react';
 import ComparisonForm from './ComparisonForm';
 import ComparisonVerdict from './ComparisonVerdict';
 import ComparisonTable from './ComparisonTable';

@@ -55,7 +55,10 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
     annualPropertyAppreciation,
   ]);
 
-  const { winner, difference } = useMemo(() => {
+  const { winner, difference } = useMemo((): {
+    winner: 'BUY' | 'RENT' | null;
+    difference: number;
+  } => {
     if (yearlyComparison.length === 0) return { winner: null, difference: 0 };
 
     const lastYear = yearlyComparison[yearlyComparison.length - 1];
@@ -73,7 +76,7 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
     annualPropertyAppreciation,
     setAnnualPropertyAppreciation,
     yearlyComparison,
-    winner: winner as 'BUY' | 'RENT' | null,
+    winner,
     difference,
   };
 
