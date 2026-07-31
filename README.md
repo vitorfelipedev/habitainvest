@@ -1,75 +1,132 @@
-# React + TypeScript + Vite
+# 🏠 HabitaInvest
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+O **HabitaInvest** é um simulador financeiro interativo desenvolvido com **React**, **TypeScript** e **Tailwind CSS**, criado para ajudar na tomada de decisão entre **comprar um imóvel financiado** ou **alugar e investir a diferença**. O projeto oferece simulações detalhadas de financiamento (SAC e Price), investimentos com juros compostos e uma comparação lado a lado dos cenários.
 
-Currently, two official plugins are available:
+Este projeto foi desenvolvido como parte dos meus estudos em React e TypeScript, explorando Context API, componentização, cálculos financeiros, gráficos interativos e arquitetura de projeto modular.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Funcionalidades
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 🏦 Simulação de financiamento imobiliário (SAC e Price)
+- 📊 Cálculo de juros compostos para investimentos
+- ⚖️ Comparador: Comprar vs. Alugar e Investir
+- 📈 Gráfico interativo de evolução patrimonial
+- 🏷️ Veredito financeiro automático com diferença de patrimônio
+- 📋 Tabelas detalhadas de evolução mensal e anual
+- 🔢 Validação de formulários em tempo real
+- 📱 Interface responsiva e Mobile First
+- 🌙 Design dark mode com glassmorphism
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Tecnologias utilizadas
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- React 19
+- TypeScript 6
+- Tailwind CSS 4
+- Vite 8
+- Recharts
+- React Router DOM
+- Vitest
+- ESLint + Prettier
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🚀 Como executar o projeto
 
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/vitorfelipedev/habitainvest.git
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Acesse a pasta do projeto
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+cd habitainvest
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 3. Instale as dependências
+
+```bash
+npm install
+```
+
+### 4. Execute o projeto
+
+```bash
+npm run dev
+```
+
+O Vite iniciará o servidor de desenvolvimento em `http://localhost:3250`.
+
+---
+
+## 📜 Scripts disponíveis
+
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento com Vite |
+| `npm run build` | Compila TypeScript e gera a versão de produção |
+| `npm run preview` | Visualiza a build de produção localmente |
+| `npm run test` | Executa os testes unitários com Vitest |
+| `npm run lint` | Executa o ESLint para verificar o código |
+
+---
+
+## 🧪 Testes
+
+O projeto possui **51 testes unitários** cobrindo as funções financeiras críticas:
+
+| Módulo | Testes |
+| --- | --- |
+| Financiamento SAC | 6 |
+| Financiamento Price | 6 |
+| Juros Compostos | 8 |
+| Comparador Comprar vs. Alugar | 9 |
+| Resumo do Financiamento | 5 |
+| Resumo do Investimento | 5 |
+| Taxa Mensal de Juros | 5 |
+| Valorização Imobiliária | 1 |
+| Ajuste de Inflação | 1 |
+| Formatação de Moeda | 5 |
+
+```bash
+npm run test
+```
+
+---
+
+## 🏗️ Estrutura do projeto
 
 ```
+src/
+├── components/
+│   ├── comparison/      # Página de comparação (formulário, gráfico, tabela, veredito)
+│   ├── financing/       # Página de financiamento (formulário, resumo, tabela)
+│   ├── investment/      # Página de investimento (formulário, resumo, tabela)
+│   └── ui/              # Componentes reutilizáveis (Input, TabNav, ToggleGroup)
+├── contexts/            # Context API (Financing, Investment, Comparison)
+├── core/
+│   ├── comparison/      # Lógica de comparação comprar vs. alugar
+│   ├── financing/       # Cálculos SAC, Price e resumo
+│   ├── investment/      # Cálculo de juros compostos e resumo
+│   └── utils/           # Utilitários (taxa mensal, valorização, inflação)
+├── types/               # Interfaces e tipos TypeScript
+└── utils/               # Utilitários gerais (formatação de moeda)
+```
+
+---
+
+## 👨‍💻 Autor
+
+**Vitor Felipe**
+
+- 💼 Desenvolvedor Frontend
+- GitHub: https://github.com/vitorfelipedev
+- LinkedIn: https://www.linkedin.com/in/vitor-felipe-733892245/
+
+---
+
+> Projeto desenvolvido para fins de estudo e aprendizado em React, TypeScript e cálculos financeiros.
