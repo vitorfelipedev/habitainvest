@@ -33,4 +33,36 @@ describe('calculateSac', () => {
 
     expect(result).toHaveLength(360);
   });
+
+  it('throws an error when months is less than 1', () => {
+    expect(() =>
+      calculateSac({
+        financingAmount: 300000,
+        annualInterestRate: 0.1,
+        months: 0,
+      }),
+    ).toThrow();
+  });
+
+  it('throws an error when financingAmount is less than 1', () => {
+    expect(() =>
+      calculateSac({
+        financingAmount: 0,
+        annualInterestRate: 0.1,
+        months: 360,
+      }),
+    ).toThrow();
+  });
+
+  it('last installment amortization covers remaining balance', () => {
+    const result = calculateSac({
+      financingAmount: 100000,
+      annualInterestRate: 0.08,
+      months: 120,
+    });
+
+    const lastRow = result[result.length - 1];
+    expect(lastRow.amortization).toBeGreaterThan(0);
+    expect(lastRow.remainingBalance).toBeCloseTo(0, 5);
+  });
 });

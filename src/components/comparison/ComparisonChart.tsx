@@ -72,7 +72,7 @@ const ComparisonChart = () => {
                 borderRadius: '0.75rem',
                 color: CHART_COLORS.tooltipText,
               }}
-              formatter={(value: number) => [formatCurrency(value), '']}
+              formatter={(value) => [formatCurrency(Number(value)), '']}
               labelFormatter={(label) => `Ano ${label}`}
             />
 

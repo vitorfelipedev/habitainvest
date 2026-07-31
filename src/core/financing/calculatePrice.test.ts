@@ -35,4 +35,36 @@ describe('calculatePrice', () => {
 
     expect(result).toHaveLength(360);
   });
+
+  it('throws an error when months is less than 1', () => {
+    expect(() =>
+      calculatePrice({
+        financingAmount: 300000,
+        annualInterestRate: 0.1,
+        months: 0,
+      }),
+    ).toThrow();
+  });
+
+  it('throws an error when financingAmount is less than 1', () => {
+    expect(() =>
+      calculatePrice({
+        financingAmount: 0,
+        annualInterestRate: 0.1,
+        months: 360,
+      }),
+    ).toThrow();
+  });
+
+  it('interest portion decreases over time as balance decreases', () => {
+    const result = calculatePrice({
+      financingAmount: 200000,
+      annualInterestRate: 0.1,
+      months: 240,
+    });
+
+    expect(result[0].interest).toBeGreaterThan(
+      result[result.length - 1].interest,
+    );
+  });
 });
